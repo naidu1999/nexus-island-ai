@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Nexus Island AI</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="island" class="island collapsed">
+    <div id="pill" class="pill">
+      <span class="dot" id="statusDot"></span>
+      <span class="time" id="timeLabel"></span>
+      <span class="activity" id="activityLabel">Idle</span>
+      <button class="icon-btn" id="micBtn" title="Microphone" aria-label="Microphone">🎤</button>
+      <button class="icon-btn danger" id="stopBtn" title="Emergency stop" aria-label="Emergency stop">■</button>
+    </div>
+    <div id="panel" class="panel hidden">
+      <div class="panel-header">
+        <h2>Nexus Island AI</h2>
+        <span class="mode-badge" id="modeBadge">Island only</span>
+      </div>
+      <div class="chat" id="chatLog"></div>
+      <div class="input-row">
+        <input id="chatInput" type="text" placeholder="Ask or command..." />
+        <button id="sendBtn">Send</button>
+      </div>
+      <div class="controls">
+        <button id="pauseBtn">Pause</button>
+        <button id="resumeBtn">Resume</button>
+        <button id="disableBtn">Disable control</button>
+        <button id="settingsBtn">Settings</button>
+      </div>
+      <div class="perms" id="perms"></div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

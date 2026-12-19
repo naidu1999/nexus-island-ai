@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Settings</title><link rel="stylesheet" href="styles.css"></head>
+<body style="background:#1a1c22; overflow:auto; padding:16px;">
+  <h2>Nexus Island AI - Settings</h2>
+  <label>Mode:
+    <select id="modeSel">
+      <option value="fully-enabled">Fully enabled</option>
+      <option value="island-only">Island only</option>
+      <option value="fully-disabled">Fully disabled</option>
+    </select>
+  </label><br><br>
+  <label>AI provider:
+    <select id="providerSel">
+      <option value="openai">OpenAI</option>
+      <option value="ollama">Ollama (local)</option>
+      <option value="gemini">Gemini</option>
+    </select>
+  </label><br><br>
+  <label>AI model: <input id="modelInput" /></label><br><br>
+  <label>Backend URL: <input id="backendInput" /></label><br><br>
+  <label>Theme:
+    <select id="themeSel">
+      <option value="dark">Dark</option>
+      <option value="light">Light</option>
+    </select>
+  </label><br><br>
+  <label><input type="checkbox" id="showStartup"> Show on startup</label><br>
+  <label><input type="checkbox" id="startWin"> Start with Windows</label><br>
+  <label><input type="checkbox" id="activeWin"> Active-window capture only</label><br>
+  <label><input type="checkbox" id="wholeScreen"> Whole-screen capture (optional)</label><br><br>
+  <button id="saveBtn">Save</button>
+  <button id="estopBtn" style="background:#ff4d4f;color:#fff;">Emergency Stop</button>
+  <script>
+    (async () => {
+      const s = await window.nexus.settingsGet();
+      document.getElementById('modeSel').value = s.mode;
+      document.getElementById('providerSel').value = s.aiProvider;
+      document.getElementById('modelInput').value = s.aiModel;
+      document.getElementById('backendInput').value = s.backendUrl;
+      document.getElementById('themeSel').value = s.theme;
+      document.getElementById('showStartup').checked = s.showOnStartup;
+      document.getElementById('startWin').checked = s.startWithWindows;
+      document.getElementById('activeWin').checked = s.activeWindowCapture;
+      document.getElementById('wholeScreen').checked = s.wholeScreenCapture;
+    })();
+    document.getElementById('saveBtn').addEventListener('click', async () => {
+      await window.nexus.settingsSet({
+        mode: document.getElementById('modeSel').value,
+        aiProvider: document.getElementById('providerSel').value,
+        aiModel: document.getElementById('modelInput').value,
+        backendUrl: document.getElementById('backendInput').value,
+        theme: document.getElementById('themeSel').value,
+        showOnStartup: document.getElementById('showStartup').checked,
+        startWithWindows: document.getElementById('startWin').checked,
+        activeWindowCapture: document.getElementById('activeWin').checked,
+        wholeScreenCapture: document.getElementById('wholeScreen').checked,
+      });
+      alert('Saved');
+    });
+    document.getElementById('estopBtn').addEventListener('click', () => window.nexus.emergencyStop());
+  </script>
+</body>
+</html>
